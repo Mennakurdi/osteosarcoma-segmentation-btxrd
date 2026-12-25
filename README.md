@@ -8,17 +8,17 @@ The thesis compares nine experimental conditions of a U-Net with a ResNet34 enco
 
 1. Audit the dataset, remove duplicates and split the images (split seed 42).
 2. Preprocess every radiograph to 512 × 512.
-3. **Balance the training data** with fixed rotated, scaled and sheared copies. Stage 1: half other malignant, half benign. Stage 2: half osteosarcoma, half normal. Validation and test images are never balanced or augmented.
+3. **Balance the training data by offline augmentation.** Rotated, scaled and sheared versions are created once, before training, until both groups have the same size. Stage 1: 40 other malignant images become 1,364, equal to benign. Stage 2: 206 osteosarcoma images become 1,306, equal to normal. The same number of images in the larger group is also transformed, and its size does not change. Every image is used once per epoch. Validation and test images are never balanced or augmented.
 4. Stage 1, transfer learning: train on benign and other malignant tumours.
 5. Stage 2: train each condition on osteosarcoma and normal radiographs.
 6. Evaluate on the test set and compare every condition with the balanced Baseline.
 
 | Condition | Balanced data | What is added |
 |---|---|---|
-| Unbalanced baseline | no | nothing; reference that shows the effect of balancing |
+| Unbalanced baseline | no | nothing; reference that shows the effect of balancing, with the same number of updates |
 | Baseline | yes | nothing; U-Net + ResNet34 (ImageNet), BCE + soft Dice |
 | Transfer only | yes | starts from the Stage 1 weights |
-| Augmentation only | yes | a new random rotation, scale and shear every time an image is loaded |
+| Augmentation only | yes | a new random rotation, scale and shear of the original image in every epoch |
 | Boundary loss only | yes | boundary loss (Kervadec et al.), weight 1 |
 | Attention gates only | yes | additive attention gates on the four skip connections |
 | TTA only | yes | six-view test-time augmentation on the Baseline model |
