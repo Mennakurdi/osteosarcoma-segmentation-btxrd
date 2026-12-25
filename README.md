@@ -27,8 +27,7 @@ The thesis compares nine experimental conditions of a U-Net with a ResNet34 enco
 
 ## Files
 
-- `osteosarcoma_balanced_pipeline.ipynb`: the current experiment in one notebook: dataset audit, splits, preprocessing, balancing, Stage 1 and Stage 2 training, prediction with and without TTA, evaluation, paired bootstrap and figures. Written for a Kaggle notebook with one T4 GPU.
-- `osteosarcoma_full_pipeline.ipynb`: the earlier version, in which balanced sampling was a separate condition and Stage 1 was not balanced. Kept for reference.
+- `osteosarcoma_balanced_pipeline.ipynb`: the complete experiment in one notebook: dataset audit, splits, preprocessing, balancing, Stage 1 and Stage 2 training, prediction with and without TTA, evaluation, paired bootstrap and figures. Written for a Kaggle notebook with one T4 GPU.
 - `combine_seeds.ipynb`: combines the result archives of several training seeds (mean and standard deviation over seeds, paired change per seed). Runs on CPU.
 - `splits/`: the fixed osteosarcoma split used in every run (206 training, 44 validation and 45 test image IDs). Normal and Stage 1 images are split inside the notebook with split seed 42.
 
@@ -41,6 +40,6 @@ The images are **not** included. Download BTXRD from its original source (Yao et
 1. Settings cell: set `SEED` (training seed: 42, 7 or 123) and keep `RUN_SET = 'all'` for all nine conditions. `SPLIT_SEED` stays 42.
 2. Optional phone notifications: replace `YOUR_NTFY_TOPIC` with your own topic from the free ntfy app.
 3. Run the notebook with **Save & Run All**. Each run writes `results_balanced_seed<SEED>.zip` with all tables and figures. Model checkpoints are not in the archive.
-4. Attach the outputs of the three balanced runs to `combine_seeds.ipynb` and run it. Do not mix them with outputs of the earlier version.
+4. Attach the outputs of the three balanced runs to `combine_seeds.ipynb` and run it.
 
 All nine conditions are run with the training seeds 42, 7 and 123.
