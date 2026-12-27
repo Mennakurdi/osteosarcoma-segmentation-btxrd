@@ -1,6 +1,6 @@
 # Osteosarcoma segmentation on plain radiographs (BTXRD)
 
-Code for the Bachelor thesis *Where the Edge Blurs: A Controlled Study of U-Net Enhancements for Osteosarcoma Segmentation on Plain Radiographs* (Menna Ahmed Saad, German International University, 2027).
+Code for the Bachelor thesis *Towards Enhancing Deep Learning Segmentation of Osteosarcoma: Baseline vs Enhanced Comparison Stratified by Lesion Margin Difficulty* (Menna Ahmed Saad, German International University, 2027).
 
 The thesis compares nine conditions of a U-Net with a ResNet34 encoder on osteosarcoma and normal X-rays from the public BTXRD dataset.
 
